@@ -1,0 +1,10 @@
+1. Which files contain the declaration and definition of computeAdd?
+computeAdd is declared in mathOps.h and defined in mathOps.cpp.
+2. After selecting Addition, which function calls read the operands, perform the operation, display the result, and pause?
+In main.cpp, case 1 first calls getValues(first, second) to read the operands, then calls computeAdd(first, second). computeAdd performs the addition, displayResult(first, second, result) displays the result, and pressAnyKey("Done!") pauses.
+3. Why must the build command include three .cpp files instead of only main.cpp?
+The build command must include main.cpp, mathOps.cpp, and utils.cpp because main.cpp uses functions implemented in the other two source files. Compiling all three .cpp files provides their definitions and allows the linker to resolve the cross-file function calls. Using only main.cpp would leave these calls unresolved.
+4. What does the include guard in utils.h prevent?
+The UTILS_H include guard prevents utils.h from being processed more than once in the same translation unit, thereby preventing duplicate declarations.
+5. What do -std=c++17, -Wall, -Wextra, -pedantic, and -o control? Which part of the command changes when the program has only one .cpp file?
+-std=c++17 selects the C++17 language standard, -Wall enables common warning messages, -Wextra enables extra warning messages, -pedantic enables warnings for code that does not strictly follow the C++ standard, and -o specifies the executable output name. If the program has only one .cpp file, the source-file part of the build command changes from "main.cpp mathOps.cpp utils.cpp" to that one source file; the flags and output-name option remain unchanged.
